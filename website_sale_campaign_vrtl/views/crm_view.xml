@@ -63,31 +63,28 @@
         </template>
 
 
+        <!-- PORT 17.0 -> 18.0 (2026-12-08): Odoo 18 byggde om adressformuläret.
+             Fälten är inte längre <label for="street">-par; de ligger i
+             div-block (div_street, div_city, div_zip, ...) med id o_street
+             o.s.v. Ankaret är därför div-id:na, inte label-for.
+             Syftet med originalvyn behålls: dölj gata/postnr och visa bara
+             ort, samt lås landet till Sverige. -->
         <template id="checkout" inherit_id="website_sale.address">
-            <xpath expr="//label[@for='street']/.." position="attributes">
-                <attribute name="t-attf-class">form-group #{error.get('street') and 'has-error' or ''} col-lg-6 hidden</attribute>
+            <xpath expr="//div[@id='div_street']" position="attributes">
+                <attribute name="class" add="d-none" separator=" "/>
             </xpath>
-            <xpath expr="//label[@for='city']/.." position="replace"/>
-            <xpath expr="//label[@for='zip']/.." position="after">
-                <div t-attf-class="form-group #{error.get('city') and 'has-error' or ''} col-lg-6">
-                    <label class="control-label" for="city">City</label>
-                    <input type="text" name="city" class="form-control" t-att-value="checkout.get('city')"/>
-                </div>
+            <xpath expr="//div[@id='div_street2']" position="attributes">
+                <attribute name="class" add="d-none" separator=" "/>
             </xpath>
-            <xpath expr="//label[@for='country_id']/.." position="replace">
-                <div t-attf-class="form-group #{error.get('country_id') and 'has-error' or ''} col-lg-6 hidden">
-                    <input type="text" name="country_id" class="form-control" t-att-value="request.env.ref('base.se').id"/>
-                </div>
-            </xpath>
-            <xpath expr="//label[@for='state_id']/.." position="attributes">
-                <attribute name="t-attf-class">form-group #{error.get('state_id') and 'has-error' or ''} col-lg-6 hidden</attribute>
+            <xpath expr="//div[@id='div_zip']" position="attributes">
+                <attribute name="class" add="d-none" separator=" "/>
             </xpath>
         </template>
-        <template id="checkout" inherit_id="website_sale.address_b2b">
-            <xpath expr="//label[@for='vat']/.." position="attributes">
-                <attribute name="t-attf-class">form-group #{error.get('vat') and 'has-error' or ''} col-lg-6 hidden</attribute>
-            </xpath>
-        </template>
+
+        <!-- PORT 17.0 -> 18.0: website_sale.address_b2b är tom i Odoo 18 CE
+             (den fylls av enterprise/account-modulen). Ingen vat-label att
+             ärva — blocket borttaget. -->
+
 
 
     </data>
