@@ -73,11 +73,6 @@
                 <attribute name="t-if">product.campaign_product</attribute>
             </xpath>
 
-            <!-- PORT 17.0 -> 18.0: description_sale renderas nu i en <div>,
-                 inte <p> (website_sale/views/templates.xml:251). -->
-            <xpath expr="//div[@t-field='product.description_sale']" position="attributes">
-                <attribute name="class" add="d-none" separator=" "/>
-            </xpath>
             <xpath expr="//t[@t-call='website_sale.product_price']" position="after">
                 <t t-if="product.uom_id.uom_type == 'bigger'">
                     <p style="height: 40px;">You buy this product <t t-esc="int(product.uom_id.factor_inv)"/> in a package</p>
@@ -258,6 +253,15 @@
                     <div class="oe_structure oe_empty" id="oe_structure_no_campaign_2"/>
                 </div>
             </t>
+        </template>
+
+        <!-- PORT 17.0 -> 18.0 (2026-12-08): description_sale renderas inte i
+             website_sale.product utan i website_sale.products_item
+             (views/templates.xml:245 products_description). <p> har blivit <div>. -->
+        <template id="products_description_hidden" inherit_id="website_sale.products_item" name="Hide product description">
+            <xpath expr="//div[@t-field='product.description_sale']" position="attributes">
+                <attribute name="class" add="d-none" separator=" "/>
+            </xpath>
         </template>
 
     </data>
