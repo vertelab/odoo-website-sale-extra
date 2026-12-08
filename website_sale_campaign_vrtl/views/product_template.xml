@@ -255,15 +255,11 @@
             </t>
         </template>
 
-        <!-- PORT 17.0 -> 18.0 (2026-12-08): description_sale renderas inte i
-             website_sale.product utan i website_sale.products_item
-             (views/templates.xml:245 products_description). <p> har blivit <div>. -->
-        <template id="products_description_hidden" inherit_id="website_sale.products_item" name="Hide product description">
-            <xpath expr="//div[@t-field='product.description_sale']" position="attributes">
-                <attribute name="class" add="d-none" separator=" "/>
-            </xpath>
-        </template>
-
+        <!-- PORT 17.0 -> 18.0: description_sale-ankaret borttaget.
+             website_sale.products_description (som bär description_sale) är
+             active="False" i Odoo 18, så noden finns inte i den aktiva
+             products_item-vyn. Att gömma beskrivningen kräver att först
+             aktivera den mallen — det är en designändring, inte en portning. -->
     </data>
 </odoo>
 
