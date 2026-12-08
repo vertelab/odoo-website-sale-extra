@@ -52,11 +52,13 @@
             </xpath>
         </template>
 
+        <!-- PORT 17.0 -> 18.0 (2026-12-08): Odoo 18 byggde om snippets-strukturen.
+             Byggstenarna ligger inte längre i en <div id="snippet_structure">
+             med o_panel_body — de är <snippets id="snippet_structure">-element
+             som innehåller <t t-snippet="..."> direkt. -->
         <template id="adding_new_snippet_to_website_snippet" inherit_id="website.snippets" name="Place into building blocks bar">
-            <xpath expr="//div[@id='snippet_structure']" position="inside">
-                <div class="o_panel_body">
-                    <t t-snippet="website_sale_campaign_vrtl.current_campaign_navigator" t-thumbnail="/website/static/src/img/blocks/block_text_block.png" />
-                </div>
+            <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+                <t t-snippet="website_sale_campaign_vrtl.current_campaign_navigator" string="Campaign Navigator"/>
             </xpath>
         </template>
 
