@@ -21,7 +21,7 @@
 
 {
     'name': 'Website Sale Cavarosa',
-    'version': '1.0',
+    'version': '18.0.1.0',
     'category': '',
     'description': """
 Special sale configuration for Cavarosa AB
